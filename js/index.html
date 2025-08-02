@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Chess Game</title>
+    <style>
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            min-width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #222;
+            color: #222;
+        }
+        #container {
+            max-width: 700px;
+            margin: 0;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            padding: 24px 24px 12px 24px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+        }
+        .captured {
+            width: 60px;
+            min-height: 384px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 6px;
+            font-size: 28px;
+            color: #444;
+            user-select: none;
+        }
+        .captured.white { order: 2; }
+        .captured.black { order: 0; }
+        #main-content { display: flex; flex-direction: column; align-items: center; order: 1; }
+        h1 { text-align: center; color: #333; margin-bottom: 18px; }
+        #board {
+            display: grid;
+            grid-template: repeat(8, 48px) / repeat(8, 48px);
+            margin: 0 auto 18px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid #444;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        }
+        .square {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            transition: background 0.15s, box-shadow 0.15s;
+            position: relative;
+        }
+        .light { background: #f0d9b5; }
+        .dark { background: #b58863; }
+        .square:hover { box-shadow: 0 0 0 2px #2196f3 inset; z-index: 2; }
+        .selected { outline: 3px solid #2196f3; z-index: 3; }
+        .possible-move::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(33,150,243,0.22);
+            border-radius: 0;
+            pointer-events: none;
+        }
+        #status { text-align: center; margin-top: 12px; font-size: 18px; color: #1976d2; font-weight: 500; }
+        #reset {
+            display: block;
+            margin: 18px auto 0 auto;
+            padding: 8px 24px;
+            font-size: 16px;
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(25,118,210,0.08);
+            transition: background 0.15s;
+        }
+        #reset:hover { background: #1565c0; }
+        @media (max-width: 900px) {
+            #container { flex-direction: column; max-width: 99vw; padding: 6vw 2vw 2vw 2vw; }
+            .captured { flex-direction: row; min-height: unset; width: 100%; justify-content: center; gap: 10px; }
+            .captured.white { order: 2; }
+            .captured.black { order: 0; }
+            #main-content { order: 1; }
+        }
+        @media (max-width: 600px) {
+            #board { grid-template: repeat(8, 10vw) / repeat(8, 10vw); }
+            .square { width: 10vw; height: 10vw; font-size: 7vw; }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div class="captured black" id="captured-black"></div>
+        <div id="main-content">
+            <h1>Web Chess Game</h1>
+            <div id="board"></div>
+            <div id="status"></div>
+            <button id="reset">Reset Game</button>
+        </div>
+        <div class="captured white" id="captured-white"></div>
+    </div>
+    <audio id="move-sound" src="../assets/sounds/move.mp3"></audio>
+    <audio id="click-sound" src="../assets/sounds/click.mp3"></audio>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Core dependencies
+numpy>=1.21.0  # For efficient board operations
+
+# Development dependencies
+pytest>=6.0.0  # Testing framework
+black>=21.0.0  # Code formatting
+flake8>=3.8.0  # Linting
+mypy>=0.800   # Type checking

@@ -1,0 +1,134 @@
+# Chess Game Project Intelligence
+
+## Project Overview
+This is a Python-based chess game with modern UI and comprehensive gameplay features. The project follows a modular architecture with clear separation between game logic, UI, and AI components.
+
+## Key Architecture Patterns
+
+### Modular Design
+- **Game Logic**: Separated into board, pieces, moves, and validation engines
+- **UI Layer**: Independent from game logic, communicates through events
+- **AI Module**: Pluggable AI opponents with different difficulty levels
+- **State Management**: Centralized game state with observer pattern
+
+### Design Patterns Used
+- **State Pattern**: For game states and board representation
+- **Observer Pattern**: UI updates based on game state changes
+- **Factory Pattern**: Piece and move creation
+- **Command Pattern**: Move execution and undo/redo functionality
+
+## Development Guidelines
+
+### Code Organization
+- Follow the established directory structure in `src/`
+- Keep game logic separate from UI components
+- Use type hints for all function signatures
+- Maintain comprehensive docstrings
+
+### Testing Strategy
+- Unit tests for all game logic components
+- Integration tests for game flow
+- Performance tests for move calculation
+- UI tests for user interactions
+
+### Performance Considerations
+- Optimize move calculation algorithms
+- Minimize UI re-renders
+- Use efficient data structures for board representation
+- Profile critical paths regularly
+
+## Technology Stack
+- **Language**: Python 3.8+
+- **UI**: Tkinter (primary) or PyQt (alternative)
+- **Testing**: pytest
+- **Formatting**: Black
+- **Linting**: flake8
+- **Type Checking**: mypy
+
+## Common Patterns
+
+### Board Representation
+- Use 8x8 array for board state
+- Position class for coordinate handling
+- Piece classes with movement rules
+- Efficient move validation algorithms
+
+### UI Patterns
+- Canvas-based board rendering
+- Event-driven user interactions
+- Responsive design for different screen sizes
+- Clear visual feedback for game states
+
+### Game State Management
+- Centralized state machine
+- Immutable state transitions
+- Event-driven updates
+- History tracking for undo/redo
+
+## Known Challenges
+
+### Chess Rule Complexity
+- Special moves (castling, en passant, pawn promotion)
+- Check and checkmate detection
+- Move validation edge cases
+- Performance optimization for legal move generation
+
+### UI Responsiveness
+- Real-time move highlighting
+- Smooth animations
+- Cross-platform compatibility
+- Accessibility considerations
+
+### AI Implementation
+- Move evaluation algorithms
+- Search depth optimization
+- Difficulty level scaling
+- Performance vs. intelligence balance
+
+## Development Workflow
+
+### Feature Development
+1. Define requirements in memory bank
+2. Create/update tests first
+3. Implement core logic
+4. Add UI integration
+5. Test and document
+
+### Code Review Checklist
+- [ ] Type hints present
+- [ ] Docstrings complete
+- [ ] Tests written
+- [ ] Performance considered
+- [ ] Error handling included
+
+### Documentation Standards
+- Update memory bank after significant changes
+- Maintain README with setup instructions
+- Document complex algorithms
+- Keep user manual current
+
+## Project-Specific Insights
+
+### Chess Engine Priorities
+1. Accurate move validation
+2. Efficient legal move generation
+3. Proper game state management
+4. Performance optimization
+
+### UI Design Principles
+1. Intuitive piece movement
+2. Clear visual feedback
+3. Responsive controls
+4. Accessible design
+
+### Testing Focus Areas
+1. Edge case move validation
+2. Game state transitions
+3. UI interaction flows
+4. Performance benchmarks
+
+## Future Considerations
+- AI enhancement with external engines
+- Multiplayer functionality
+- Advanced analysis tools
+- Mobile platform support 

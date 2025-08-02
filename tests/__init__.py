@@ -1,0 +1,3 @@
+"""
+Chess game test suite.
+"""
